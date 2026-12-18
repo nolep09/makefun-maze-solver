@@ -12,7 +12,6 @@ the middle after touching roughly half the cells a one-way BFS would.
 """
 
 import os
-from array import array
 
 
 def solve(maze: bytes) -> int:
@@ -29,8 +28,10 @@ def solve(maze: bytes) -> int:
         return 1
 
     size = len(grid)
-    dist_a = array("i", [-1]) * size
-    dist_b = array("i", [-1]) * size
+    # Plain lists beat array('i') here: indexing returns a Python int
+    # either way, and list stores skip the C conversion on every access.
+    dist_a = [-1] * size
+    dist_b = [-1] * size
     dist_a[start] = 0
     dist_b[goal] = 0
     front_a = [start]
